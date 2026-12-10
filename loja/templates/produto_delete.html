@@ -1,0 +1,21 @@
+{% extends "loja/base.html" %}
+{% block title %}Excluir produto — Padaria{% endblock %}
+
+{% block content %}
+<div class="row justify-content-center">
+  <div class="col-md-6">
+    <div class="card border-danger">
+      <div class="card-body">
+        <h1 class="h4 text-danger">Excluir produto</h1>
+        <p>Tem certeza que deseja excluir o produto <strong>{{ produto.nome }}</strong>?</p>
+        <p class="text-muted small">Se o produto já foi vendido, o sistema não permitirá a exclusão. Prefira desativá-lo.</p>
+        <form method="post">
+          {% csrf_token %}
+          <button type="submit" class="btn btn-danger">Sim, excluir</button>
+          <a href="{% url 'loja:produto_list' %}" class="btn btn-outline-secondary">Cancelar</a>
+        </form>
+      </div>
+    </div>
+  </div>
+</div>
+{% endblock %}
